@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎂 Birthday Card Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Caveat:wght@400;700&family=Fredoka:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --candy-pink: #FF6B9D;
+    --candy-orange: #FFA552;
+    --candy-yellow: #FFD93D;
+    --candy-green: #6BCB77;
+    --candy-blue: #4D96FF;
+    --candy-purple: #9B59B6;
+    --bg-cream: #FFF8F0;
+    --card-shadow: 0 8px 32px rgba(255, 107, 157, 0.25);
+    --input-bg: #FFFFFF;
+    --text-dark: #2D1B4E;
+    --text-muted: #7B6B8A;
+    --border-light: #F0E6F6;
+    --confetti-1: #FF6B9D;
+    --confetti-2: #FFD93D;
+    --confetti-3: #4D96FF;
+    --confetti-4: #6BCB77;
+    --confetti-5: #FFA552;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Fredoka', sans-serif;
+    background: var(--bg-cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--text-dark);
+  }
+
+  /* === FLOATING BACKGROUND ELEMENTS === */
+  .bg-deco {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.08;
+    font-size: 60px;
+    animation: floatEmoji 15s ease-in-out infinite;
+  }
+  .bg-deco:nth-child(1) { top: 5%; left: 3%; animation-delay: 0s; }
+  .bg-deco:nth-child(2) { top: 15%; right: 5%; animation-delay: -3s; font-size: 45px; }
+  .bg-deco:nth-child(3) { top: 40%; left: 8%; animation-delay: -6s; font-size: 50px; }
+  .bg-deco:nth-child(4) { bottom: 20%; right: 10%; animation-delay: -9s; }
+  .bg-deco:nth-child(5) { bottom: 10%; left: 15%; animation-delay: -12s; font-size: 40px; }
+  .bg-deco:nth-child(6) { top: 60%; right: 3%; animation-delay: -2s; font-size: 55px; }
+
+  @keyframes floatEmoji {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-20px) rotate(5deg); }
+    50% { transform: translateY(-10px) rotate(-3deg); }
+    75% { transform: translateY(-25px) rotate(4deg); }
+  }
+
+  /* === HEADER BANNER === */
+  .header-banner {
+    background: linear-gradient(135deg, var(--candy-pink), var(--candy-orange), var(--candy-yellow), var(--candy-green), var(--candy-blue));
+    background-size: 300% 300%;
+    animation: gradientShift 8s ease infinite;
+    padding: 20px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(255, 107, 157, 0.3);
+  }
+
+  .header-banner::before {
+    content: '🎈🎉🎂🎁🎊🎈🎉🎂🎁🎊';
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 200%;
+    font-size: 18px;
+    letter-spacing: 15px;
+    animation: marquee 20s linear infinite;
+    opacity: 0.3;
+  }
+
+  .header-banner::after {
+    content: '✨🌟💫⭐🎆✨🌟💫⭐🎆';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 200%;
+    font-size: 16px;
+    letter-spacing: 12px;
+    animation: marquee 15s linear infinite reverse;
+    opacity: 0.3;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .header-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: white;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.15), 0 0 30px rgba(255,255,255,0.3);
+    position: relative;
+    z-index: 1;
+    letter-spacing: 1px;
+  }
+
+  .header-caption {
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    color: rgba(255,255,255,0.95);
+    margin-top: 2px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+  }
+
+  /* === MAIN LAYOUT === */
+  .main-container {
+    display: flex;
+    gap: 30px;
+    padding: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    align-items: flex-start;
+  }
+
+  /* === LEFT PANEL - INPUT BOX === */
+  .input-panel {
+    flex: 0 0 380px;
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: var(--card-shadow);
+    border: 2px solid var(--border-light);
+    position: sticky;
+    top: 20px;
+  }
+
+  .panel-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--candy-pink);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border-light);
+    border-radius: 14px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    background: var(--input-bg);
+    transition: all 0.3s ease;
+    outline: none;
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--candy-pink);
+    box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.12);
+  }
+
+  .form-input::placeholder, .form-textarea::placeholder {
+    color: #C4B5D0;
+  }
+
+  .form-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%237B6B8A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  .funny-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* === BUTTONS === */
+  .button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  .btn:active { transform: scale(0.96); }
+
+  .btn-lucky {
+    background: linear-gradient(135deg, var(--candy-yellow), var(--candy-orange));
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 165, 82, 0.35);
+    flex: 1;
+  }
+  .btn-lucky:hover {
+    box-shadow: 0 6px 20px rgba(255, 165, 82, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .btn-generate {
+    background: linear-gradient(135deg, var(--candy-pink), var(--candy-purple));
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 107, 157, 0.35);
+    flex: 1;
+  }
+  .btn-generate:hover {
+    box-shadow: 0 6px 20px rgba(255, 107, 157, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .btn-clear {
+    background: white;
+    color: var(--text-muted);
+    border: 2px solid var(--border-light);
+    flex: 0 0 auto;
+  }
+  .btn-clear:hover {
+    border-color: #E74C3C;
+    color: #E74C3C;
+    background: #FFF5F5;
+  }
+
+  /* === RIGHT PANEL === */
+  .right-panel {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* === CARD BOX === */
+  .card-box {
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: var(--card-shadow);
+    border: 2px solid var(--border-light);
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-box-title {
+    position: absolute;
+    top: 14px;
+    left: 24px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    opacity: 0.6;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .card-placeholder {
+    text-align: center;
+    color: var(--text-muted);
+    opacity: 0.5;
+  }
+
+  .card-placeholder .emoji-big {
+    font-size: 5rem;
+    display: block;
+    margin-bottom: 10px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .card-placeholder p {
+    font-size: 1.1rem;
+    font-weight: 400;
+  }
+
+  /* === GENERATED CARD === */
+  .birthday-card {
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    animation: cardAppear 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes cardAppear {
+    0% { opacity: 0; transform: scale(0.85) rotate(-2deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  .card-inner {
+    position: relative;
+    padding: 0;
+  }
+
+  /* Card theme variations */
+  .card-theme-male {
+    background: linear-gradient(160deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  }
+  .card-theme-female {
+    background: linear-gradient(160deg, #ff9a9e 0%, #fecfef 50%, #fdfbfb 100%);
+  }
+  .card-theme-other {
+    background: linear-gradient(160deg, #a8edea 0%, #fed6e3 50%, #ffd89b 100%);
+  }
+
+  .card-top-section {
+    padding: 30px 30px 0 30px;
+    text-align: center;
+    position: relative;
+  }
+
+  .card-confetti {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    animation: confettiFall 3s ease-in-out infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    100% { transform: translateY(400px) rotate(720deg); opacity: 0; }
+  }
+
+  .card-avatar-container {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.7);
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    background: rgba(255,255,255,0.3);
+    position: relative;
+    z-index: 2;
+  }
+
+  .card-avatar-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-greeting {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2rem;
+    font-weight: 800;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    margin-bottom: 5px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .card-name {
+    font-family: 'Caveat', cursive;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 2;
+  }
+
+  .card-age-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.3);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 8px 24px;
+    margin: 12px 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .card-age-text {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+  }
+
+  .card-bottom-section {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    margin: 20px 15px 15px;
+    border-radius: 16px;
+    padding: 22px 25px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .card-message {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  .card-hobbies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .hobby-tag {
+    background: linear-gradient(135deg, var(--candy-pink), var(--candy-purple));
+    color: white;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  .card-footer {
+    text-align: center;
+    padding: 0 30px 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .card-footer-text {
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* === PREVIOUS CARDS SECTION === */
+  .previous-section {
+    margin-top: 30px;
+  }
+
+  .previous-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .previous-count {
+    background: var(--candy-pink);
+    color: white;
+    font-size: 0.75rem;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-family: 'Fredoka', sans-serif;
+  }
+
+  .previous-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+  }
+
+  .previous-card-thumb {
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border: 2px solid transparent;
+    position: relative;
+  }
+
+  .previous-card-thumb:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    border-color: var(--candy-pink);
+  }
+
+  .thumb-top {
+    padding: 18px 15px 12px;
+    text-align: center;
+    position: relative;
+  }
+
+  .thumb-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.6);
+    margin: 0 auto 8px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.3);
+  }
+
+  .thumb-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .thumb-name {
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.15);
+  }
+
+  .thumb-age {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.85);
+    font-weight: 600;
+  }
+
+  .thumb-bottom {
+    background: rgba(255,255,255,0.9);
+    padding: 10px 12px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .thumb-remove-btn {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    background: rgba(0,0,0,0.25);
+    border: none;
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.2s;
+  }
+
+  .previous-card-thumb:hover .thumb-remove-btn {
+    opacity: 1;
+  }
+
+  .thumb-remove-btn:hover {
+    background: #E74C3C;
+  }
+
+  .no-previous {
+    text-align: center;
+    color: var(--text-muted);
+    opacity: 0.5;
+    padding: 30px;
+    font-size: 0.95rem;
+    background: white;
+    border-radius: 16px;
+    border: 2px dashed var(--border-light);
+  }
+
+  /* === CONFETTI BURST ANIMATION === */
+  .confetti-burst {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+  }
+
+  .burst-piece {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    animation: burst 1.5s ease-out forwards;
+  }
+
+  @keyframes burst {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) rotate(720deg); opacity: 0; }
+  }
+
+  /* === LOADING SPINNER === */
+  .loading-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(255,255,255,0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    border-radius: 20px;
+  }
+
+  .spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid var(--border-light);
+    border-top-color: var(--candy-pink);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { 100% { transform: rotate(360deg); } }
+
+  .loading-text {
+    margin-top: 12px;
+    font-weight: 600;
+    color: var(--candy-pink);
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 860px) {
+    .main-container {
+      flex-direction: column;
+      padding: 20px;
+    }
+    .input-panel {
+      flex: 1;
+      position: static;
+    }
+    .header-title { font-size: 2rem; }
+    .header-caption { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background Decorations -->
+<div class="bg-deco">🎂</div>
+<div class="bg-deco">🎈</div>
+<div class="bg-deco">🎁</div>
+<div class="bg-deco">🎉</div>
+<div class="bg-deco">🧁</div>
+<div class="bg-deco">🎊</div>
+
+<!-- Header Banner -->
+<header class="header-banner">
+  <h1 class="header-title">🎂 Birthday Card Generator 🎈</h1>
+  <p class="header-caption">✨ You Feel Good — Because Making Someone Smile Is Magic ✨</p>
+</header>
+
+<!-- Main Content -->
+<div class="main-container">
+
+  <!-- LEFT PANEL: Input Box -->
+  <div class="input-panel">
+    <div class="panel-title">🎨 Card Details</div>
+
+    <div class="form-group">
+      <label class="form-label">👤 Name</label>
+      <input type="text" id="nameInput" class="form-input" placeholder="e.g. Pavan, Priya, Alex..." />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">🎂 Age</label>
+      <input type="number" id="ageInput" class="form-input" placeholder="How many candles on the cake?" min="1" max="150" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">😜 Who's the birthday star?</label>
+      <select id="sexInput" class="form-select">
+        <option value="">🤔 Pick one, don't be shy!</option>
+        <option value="male">🦸‍♂️ Dude / Guy / King 👑</option>
+        <option value="female">👸 Queen / Girl / Diva 💃</option>
+        <option value="other">🦄 Unicorn / Mystery / Awesome Human 🌈</option>
+      </select>
+      <div class="funny-hint">😂 We need this for the anime avatar... no judgement!</div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">🎯 Hobbies / Interests</label>
+      <textarea id="hobbiesInput" class="form-textarea" placeholder="e.g. Gaming, Cooking, Dancing, Coding..."></textarea>
+      <div class="funny-hint">💡 Separate with commas for snazzy tags!</div>
+    </div>
+
+    <div class="button-group">
+      <button class="btn btn-lucky" onclick="feelingLucky()">🍀 I'm Feeling Lucky</button>
+      <button class="btn btn-generate" onclick="generateCard()">🎉 Generate Card</button>
+      <button class="btn btn-clear" onclick="clearFields()">🧹 Clear</button>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+
+    <!-- Card Box -->
+    <div class="card-box" id="cardBox">
+      <span class="card-box-title">📋 Card Box</span>
+      <div class="card-placeholder" id="cardPlaceholder">
+        <span class="emoji-big">🎂</span>
+        <p>Fill in the details and hit <strong>Generate Card</strong>!</p>
+      </div>
+      <div id="cardContent" style="display:none; width:100%;"></div>
+    </div>
+
+    <!-- Previous Cards -->
+    <div class="previous-section">
+      <div class="previous-title">
+        📚 Previous Cards
+        <span class="previous-count" id="prevCount">0</span>
+      </div>
+      <div id="previousCardsGrid">
+        <div class="no-previous">No cards generated yet. Start creating! 🎨</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Store previous cards
+  let previousCards = [];
+  let currentCard = null;
+
+  // Funny birthday messages
+  const funnyMessages = {
+    male: [
+      "🎉 Another year older, another year of pretending you're still 21! Happy Birthday, legend! 🍕🎮",
+      "🥳 You're not old, you're just... vintage! Like a fine cheese 🧀 or a classic game cartridge! 🎮",
+      "🎂 Happy Birthday! At your age, 'getting lucky' means finding your car in the parking lot! 🚗😂",
+      "🎈 Congrats on leveling up! May your Wi-Fi be strong and your pizza always hot! 🍕🔥",
+      "🥂 Another year of being absolutely LEGENDARY! Keep being awesome, king! 👑✨"
+    ],
+    female: [
+      "🎉 Happy Birthday, Queen! 👑 You don't age, you just level up in fabulousness! 💅✨",
+      "🥳 Another year of slaying! You're not getting older, you're getting more iconic! 💃🌟",
+      "🎂 Happy Birthday, gorgeous! Like fine wine, you only get better with time! 🍷✨",
+      "🎈 Warning: Extreme levels of awesomeness detected! Must be your birthday! 🔥💖",
+      "🥂 Cheers to the most amazing person! May your day be as fabulous as your selfies! 📸💕"
+    ],
+    other: [
+      "🎉 Happy Birthday, you magnificent unicorn! 🦄 The world is brighter because you exist! 🌈✨",
+      "🥳 Another year of being unapologetically awesome! Keep shining, superstar! ⭐🎆",
+      "🎂 Happy Birthday! You're proof that the best things in life are one-of-a-kind! 💎🌟",
+      "🎈 Level up! You've unlocked another year of pure awesomeness! 🎮🏆",
+      "🥂 To the most incredible human! May your birthday be as unique and wonderful as you are! 🌈💫"
+    ]
+  };
+
+  // Random data for "I'm Feeling Lucky"
+  const randomNames = ["Arjun", "Priya", "Sakura", "Kai", "Luna", "Diego", "Yuki", "Zara", "Leo", "Maya", "Ravi", "Aisha", "Finn", "Suki", "Omar"];
+  const randomHobbies = ["Gaming 🎮", "Cooking 🍳", "Dancing 💃", "Reading 📚", "Traveling ✈️", "Photography 📸", "Painting 🎨", "Music 🎵", "Yoga 🧘", "Coding 💻", "Gardening 🌱", "Skateboarding 🛹", "Singing 🎤", "Cycling 🚴", "Movies 🎬", "Swimming 🏊", "Baking 🧁", "Chess ♟️"];
+  const randomSex = ["male", "female", "other"];
+
+  function feelingLucky() {
+    const name = randomNames[Math.floor(Math.random() * randomNames.length)];
+    const age = Math.floor(Math.random() * 60) + 5;
+    const sex = randomSex[Math.floor(Math.random() * randomSex.length)];
+    const hobbyCount = Math.floor(Math.random() * 3) + 2;
+    const shuffled = [...randomHobbies].sort(() => 0.5 - Math.random());
+    const hobbies = shuffled.slice(0, hobbyCount).join(", ");
+
+    document.getElementById('nameInput').value = name;
+    document.getElementById('ageInput').value = age;
+    document.getElementById('sexInput').value = sex;
+    document.getElementById('hobbiesInput').value = hobbies;
+
+    // Little shake animation
+    document.querySelector('.input-panel').style.animation = 'none';
+    setTimeout(() => {
+      document.querySelector('.input-panel').style.animation = 'cardAppear 0.4s ease';
+    }, 10);
+  }
+
+  function clearFields() {
+    document.getElementById('nameInput').value = '';
+    document.getElementById('ageInput').value = '';
+    document.getElementById('sexInput').value = '';
+    document.getElementById('hobbiesInput').value = '';
+  }
+
+  function getAvatarUrl(sex) {
+    // Use DiceBear API for anime-style avatars
+    const seed = Math.random().toString(36).substring(7);
+    const style = 'adventurer'; // A nice illustrated style
+
+    // Different styles based on sex
+    if (sex === 'male') {
+      return `https://api.dicebear.com/7.x/adventurer/svg?seed=${seed}&hair=short01,short02,short03,short04,short05&skinColor=f2d3b1,ecad80,d08b5b&backgroundColor=b6e3f4`;
+    } else if (sex === 'female') {
+      return `https://api.dicebear.com/7.x/adventurer/svg?seed=${seed}&hair=long01,long02,long03,long04,long05,long06,long07&skinColor=f2d3b1,ecad80,d08b5b&backgroundColor=ffdfbf`;
+    } else {
+      return `https://api.dicebear.com/7.x/adventurer/svg?seed=${seed}&backgroundColor=c0aede`;
+    }
+  }
+
+  function generateConfetti(container, count) {
+    const colors = ['#FF6B9D', '#FFD93D', '#4D96FF', '#6BCB77', '#FFA552', '#9B59B6', '#FF8A80', '#80D8FF'];
+    for (let i = 0; i < count; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random() * 100 + '%';
+      piece.style.top = -10 + 'px';
+      piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.animationDelay = Math.random() * 3 + 's';
+      piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+      piece.style.width = (6 + Math.random() * 8) + 'px';
+      piece.style.height = (6 + Math.random() * 8) + 'px';
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      container.appendChild(piece);
+    }
+  }
+
+  function confettiBurst() {
+    const burst = document.createElement('div');
+    burst.className = 'confetti-burst';
+    document.body.appendChild(burst);
+
+    const colors = ['#FF6B9D', '#FFD93D', '#4D96FF', '#6BCB77', '#FFA552', '#9B59B6'];
+    for (let i = 0; i < 60; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'burst-piece';
+      piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.left = '50%';
+      piece.style.top = '40%';
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      piece.style.setProperty('--tx', (Math.random() - 0.5) * window.innerWidth + 'px');
+      piece.style.setProperty('--ty', (Math.random() - 0.5) * window.innerHeight + 'px');
+      piece.style.animationDelay = Math.random() * 0.3 + 's';
+      burst.appendChild(piece);
+    }
+
+    setTimeout(() => burst.remove(), 2000);
+  }
+
+  function getAgeMessage(age) {
+    if (age <= 12) return `Turning ${age}! Growing up so fast! 🌟`;
+    if (age <= 19) return `${age} and unstoppable! Teen power! 🚀`;
+    if (age <= 29) return `${age} — Young, wild, and free! 🔥`;
+    if (age <= 39) return `${age} — Thriving and thriving! 💪`;
+    if (age <= 49) return `${age} — Like fine wine, only better! 🍷`;
+    if (age <= 59) return `${age} — Wisdom meets awesomeness! 🧠✨`;
+    if (age <= 69) return `${age} — Age is just a number, style is forever! 😎`;
+    return `${age} — A living legend! 🏆👑`;
+  }
+
+  function generateCard() {
+    const name = document.getElementById('nameInput').value.trim();
+    const age = document.getElementById('ageInput').value.trim();
+    const sex = document.getElementById('sexInput').value;
+    const hobbies = document.getElementById('hobbiesInput').value.trim();
+
+    // Validation
+    if (!name) return shakeField('nameInput');
+    if (!age) return shakeField('ageInput');
+    if (!sex) return shakeField('sexInput');
+
+    // Show loading
+    const cardBox = document.getElementById('cardBox');
+    const cardContent = document.getElementById('cardContent');
+    const placeholder = document.getElementById('cardPlaceholder');
+
+    placeholder.style.display = 'none';
+    cardContent.style.display = 'block';
+    cardContent.innerHTML = `
+      <div class="loading-overlay">
+        <div class="spinner"></div>
+        <div class="loading-text">Creating magic... ✨</div>
+      </div>
+    `;
+
+    // Simulate brief loading for effect
+    setTimeout(() => {
+      const themeClass = `card-theme-${sex}`;
+      const avatarUrl = getAvatarUrl(sex);
+      const messages = funnyMessages[sex] || funnyMessages['other'];
+      const message = messages[Math.floor(Math.random() * messages.length)];
+      const ageMsg = getAgeMessage(parseInt(age));
+
+      const hobbyList = hobbies
+        ? hobbies.split(',').map(h => h.trim()).filter(h => h)
+        : [];
+
+      const hobbyTags = hobbyList.length
+        ? `<div class="card-hobbies">${hobbyList.map(h => `<span class="hobby-tag">${h}</span>`).join('')}</div>`
+        : '';
+
+      const cardData = { name, age, sex, hobbies, message, avatarUrl, themeClass, hobbyList, ageMsg };
+
+      cardContent.innerHTML = `
+        <div class="birthday-card">
+          <div class="card-inner ${themeClass}">
+            <div class="card-confetti" id="cardConfetti"></div>
+            <div class="card-top-section">
+              <div class="card-avatar-container">
+                <img src="${avatarUrl}" alt="Birthday Avatar" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>🎂</text></svg>'" />
+              </div>
+              <div class="card-greeting">🎉 Happy Birthday! 🎉</div>
+              <div class="card-name">${escapeHtml(name)}</div>
+              <div class="card-age-badge">
+                <span class="card-age-text">${ageMsg}</span>
+              </div>
+            </div>
+            <div class="card-bottom-section">
+              <div class="card-message">${message}</div>
+              ${hobbyTags}
+            </div>
+            <div class="card-footer">
+              <div class="card-footer-text">🎂 Wishing you all the joy and cake! 🍰</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Add confetti to card
+      generateConfetti(document.getElementById('cardConfetti'), 25);
+
+      // Burst effect
+      confettiBurst();
+
+      // Save to previous cards
+      saveToPrevious(cardData);
+      currentCard = cardData;
+
+    }, 800);
+  }
+
+  function saveToPrevious(cardData) {
+    previousCards.unshift({ ...cardData, timestamp: Date.now() });
+    renderPreviousCards();
+  }
+
+  function renderPreviousCards() {
+    const grid = document.getElementById('previousCardsGrid');
+    const count = document.getElementById('prevCount');
+    count.textContent = previousCards.length;
+
+    if (previousCards.length === 0) {
+      grid.innerHTML = '<div class="no-previous">No cards generated yet. Start creating! 🎨</div>';
+      return;
+    }
+
+    grid.innerHTML = '';
+    grid.className = 'previous-grid';
+
+    previousCards.forEach((card, index) => {
+      const thumb = document.createElement('div');
+      thumb.className = 'previous-card-thumb';
+      thumb.innerHTML = `
+        <div class="thumb-top ${card.themeClass}">
+          <button class="thumb-remove-btn" onclick="event.stopPropagation(); removePrevious(${index})">✕</button>
+          <div class="thumb-avatar">
+            <img src="${card.avatarUrl}" alt="${escapeHtml(card.name)}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>🎂</text></svg>'" />
+          </div>
+          <div class="thumb-name">${escapeHtml(card.name)}</div>
+          <div class="thumb-age">Turns ${card.age} 🎂</div>
+        </div>
+        <div class="thumb-bottom">${card.message.substring(0, 60)}...</div>
+      `;
+      thumb.onclick = () => restoreCard(index);
+      grid.appendChild(thumb);
+    });
+  }
+
+  function removePrevious(index) {
+    previousCards.splice(index, 1);
+    renderPreviousCards();
+  }
+
+  function restoreCard(index) {
+    const card = previousCards[index];
+    document.getElementById('nameInput').value = card.name;
+    document.getElementById('ageInput').value = card.age;
+    document.getElementById('sexInput').value = card.sex;
+    document.getElementById('hobbiesInput').value = card.hobbies;
+    generateCard();
+    // Scroll to card box
+    document.getElementById('cardBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function shakeField(id) {
+    const el = document.getElementById(id);
+    el.style.animation = 'none';
+    el.style.borderColor = '#E74C3C';
+    setTimeout(() => {
+      el.style.animation = 'shake 0.4s ease';
+      setTimeout(() => {
+        el.style.borderColor = '';
+        el.style.animation = '';
+      }, 500);
+    }, 10);
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  // Shake animation
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+  `;
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
